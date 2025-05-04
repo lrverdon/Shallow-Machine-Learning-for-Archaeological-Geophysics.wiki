@@ -7,5 +7,23 @@ Download ilastik from: https://www.ilastik.org/download. To install the programm
 Full documentation is provided at: https://www.ilastik.org/documentation.<br/>
 After installing, open ilastik and create a new project by selecting ‘Pixel Classification’ from the segmentation workflows. Enter a name for the project and save it.
 ### Step 2
-
-
+In ilastik, under ‘1. Input Data’, add the Boviolles magnetogram to the project (‘Magnetogram_Boviolles_clip_-5_5_nT.tif’ in the Zenodo repository). It is clipped so that its minimum and maximum value are -5 and +5 nT, respectively. When unclipped data are used, the contrast can be adjusted by right-clicking the ‘Raw data’ layer in ilastik, clicking on ‘Adjust thresholds’ and deselecting ‘automatic Range’. However, this needs to be repeated in the following steps.  
+### Step 3
+Under ‘2. Feature Selection’, select pixel features and feature scales. It is recommended to select all available features and feature scales (see section 3.1 of the paper and section A1 of the supplementary data). You can view the features by clicking the layers in the ‘Features’ box.
+### Step 4 
+Under ‘3. Training’ in ilastik, select a label and annotate the data using the brush and eraser tools (their size can be adjusted). In the case studies discussed in the paper, we used a background class (Label 1) and a class with the archaeological structures (Label 2). Train the classifier by clicking ‘Live Update’ and view the prediction. A segmentation (in which each pixel is assigned the class label with the highest probability) can be displayed by activating the ‘Segmentation’ layers for the different labels. To replicate the results in the paper, right click the ‘Labels’ layer, click ‘Import’ and select ‘Training_labels_pixel_classification.h5’ from the Zenodo repository (in the ‘Pixel_classification_ilastik’ folder). In the ‘Label Import Options’ window, click ‘OK’, and click ‘Live Update’.
+### Step 5
+Under ‘4. Prediction Export’, export the probabilities as an H5 file. Make sure the ‘Source’ setting is on ‘Probabilities’. Under ‘Choose Export Image Settings’, the destination folder and the file name can be defined by clicking the ‘Select’ button after the file name. Leave the other settings unchanged, and click ‘OK’. Then click the ‘Export’ button at the top of the window.
+### Step 6
+Save the project, close it, and create a new project by selecting ‘Object Classification [Inputs: Raw Data, Pixel Prediction Map]’ from the object classification workflows.
+### Step 7
+In the ilastik object classification project, under ‘1. Input Data’, in the ‘Raw Data’ tab add the magnetogram, and in the ‘Prediction Maps’ tab add the H5 file with the prediction map which was saved in step 5 above. This prediction map (‘Probabilities.h5’) is also in the Zenodo repository (in the ‘Pixel_classification_ilastik’ folder).
+### Step 8
+Under ‘2. Threshold and Size Filter’ as the ‘Method’ select ‘Hysteresis’, and under ‘Input’ select ‘1’ for ‘Core’ and ‘Final’. This means that to create the objects, thresholding will be applied to the ‘archaeological structures’ class probability map. The other settings should be as follows: 
+* sigma for smoothing the probability map: 0.5; 
+* higher threshold (‘Core’): 0.75; lower threshold (‘Final’): 0.50; 
+* check ‘Don’t merge objects’, so that objects resulting from separate regions above the higher threshold are not merged into a single object. 
+* set the minimum size filter to 5 and the maximum size filter to the highest possible value (10<sup>9</sup>).
+### Step 9
+Under ‘3. Object Feature Selection’ export the result of the thresholding, by right-clicking the ‘Binary image’ layer and exporting it is a H5 file. As in step 5, in the ‘Image Export Options’ window define the destination folder and the file name (‘Binary_image.h5’) by clicking the ‘Select’ button after the file name. Leave the other settings unchanged, and click ‘OK’. In the ‘Exporting results’ window that appears, click ‘Finished’ when export is completed. Save the project and close ilastik.
+Although object classification is possible in ilastik, when analysing the data presented in section 4 of the paper, we performed object classification by means of the scikit-learn algorithms in the Jupyter Notebook. For the object classification and subsequent steps, go to section 3 of this tutorial. 
