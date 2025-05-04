@@ -24,7 +24,7 @@ Under ‘2. Threshold and Size Filter’ as the ‘Method’ select ‘Hysteresi
 * sigma for smoothing the probability map: 0.5; 
 * higher threshold (‘Core’): 0.75; lower threshold (‘Final’): 0.50; 
 * check ‘Don’t merge objects’, so that objects resulting from separate regions above the higher threshold are not merged into a single object. 
-* set the minimum size filter to 5 and the maximum size filter to the highest possible value (10<sup>9</sup>).<br/><br/>
+* set the minimum size filter to 5 and the maximum size filter to the highest possible value (10<sup>9</sup>).<br/><br/>![](https://github.com/lrverdon/Shallow-Machine-Learning-for-Archaeological-Geophysics/blob/dev/Images_tutorial/ilastik_object_classif_objects.jpg)
 ### Step 9
 Under ‘3. Object Feature Selection’ export the result of the thresholding, by right-clicking the ‘Binary image’ layer and exporting it is a H5 file. As in step 5, in the ‘Image Export Options’ window define the destination folder and the file name (‘Binary_image.h5’) by clicking the ‘Select’ button after the file name. Leave the other settings unchanged, and click ‘OK’. In the ‘Exporting results’ window that appears, click ‘Finished’ when export is completed. Save the project and close ilastik.
 Although object classification is possible in ilastik, when analysing the data presented in section 4 of the paper, we performed object classification by means of the scikit-learn algorithms in the Jupyter Notebook. For the object classification and subsequent steps, go to section 3 of this tutorial. 
